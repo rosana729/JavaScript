@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  ACTIVIDAD: JAVASCRIPT DE A POCO
+  =====================================================================
+  Guía 100% enfocada en JavaScript, con todos los temas más usados:
+  alerts, prompts, eventos, DOM, cambios de estilo, animaciones,
+  timers, formularios, validaciones, listas dinámicas y más.
+  =====================================================================
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Actividad · JavaScript de a poco</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,600&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg:           #f5ede0;
+      --bg-alt:       #ede2cf;
+      --ink:          #241c17;
+      --ink-soft:     #5c4a3d;
+      --line:         #241c17;
+      --paper:        #fffaf0;
+
+      --js-yellow:    #f0c419;
+      --js-amber:     #c99218;
+      --js-dark:      #3d3471;
+      --coral:        #e85a2c;
+      --teal:         #2d7a8e;
+      --green:        #3f7a4e;
+      --pink:         #d4628c;
+
+      --code-bg:      #1a1410;
+      --code-fg:      #f5e6d3;
+
+      --font-display: 'Fraunces', 'Georgia', serif;
+      --font-body:    'Manrope', system-ui, sans-serif;
+      --font-mono:    'JetBrains Mono', 'Courier New', monospace;
+
+      --shadow-hard:  4px 4px 0 var(--line);
+      --radius:       14px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 17px;
+      line-height: 1.65;
+      background-image:
+        radial-gradient(circle at 1px 1px, rgba(36,28,23,0.05) 1px, transparent 0);
+      background-size: 18px 18px;
+    }
+
+    /* ============= HEADER ============= */
+    .top-bar {
+      padding: 22px 6vw;
+      border-bottom: 2px solid var(--line);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(6px);
+    }
+
+    .top-bar__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand__tag {
+      background: var(--js-yellow);
+      color: var(--ink);
+      padding: 4px 10px;
+      border: 2px solid var(--line);
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.78rem;
+      padding: 6px 10px;
+      border: 2px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper);
+      font-family: var(--font-mono);
+    }
+
+    .nav a:hover {
+      background: var(--js-yellow);
+    }
+
+    /* ============= HERO ============= */
+    .hero {
+      padding: 60px 6vw 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .hero__badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border: 2px solid var(--line);
+      border-radius: 6px;
+      background: var(--js-yellow);
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2rem, 5.5vw, 4rem);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      margin: 0 0 18px;
+    }
+
+    .hero h1 em {
+      color: var(--js-amber);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .hero__lead {
+      font-size: 1.08rem;
+      max-width: 720px;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+
+    /* Tabla de contenidos */
+    .toc {
+      margin-top: 30px;
+      padding: 22px 26px;
+      background: var(--paper);
+      border: 2px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-hard);
+    }
+
+    .toc h3 {
+      font-family: var(--font-display);
+      margin: 0 0 14px;
+      font-size: 1.2rem;
+    }
+
+    .toc ol {
+      margin: 0;
+      padding-left: 26px;
+      columns: 2;
+      gap: 30px;
+    }
+
+    @media (max-width: 720px) {
+      .toc ol { columns: 1; }
+    }
+
+    .toc li {
+      margin: 6px 0;
+      font-weight: 600;
+      break-inside: avoid;
+    }
+
+    .toc li small {
+      display: block;
+      font-weight: 400;
+      color: var(--ink-soft);
+      font-size: 0.82rem;
+    }
+
+    /* ============= STAGE (cada tema) ============= */
+    .stage {
+      padding: 50px 6vw;
+      border-top: 2px dashed var(--line);
+    }
+
+    .stage--tinted { background: var(--bg-alt); }
+
+    .stage__inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .stage-header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .stage-number {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 3.5rem;
+      line-height: 1;
+      color: var(--js-amber);
+      letter-spacing: -0.04em;
+      background: var(--js-yellow);
+      padding: 10px 22px;
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      box-shadow: var(--shadow-hard);
+    }
+
+    .stage-meta__title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.9rem;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .stage-meta__sub {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      margin: 4px 0 0;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* ============= INFO BOX ============= */
+    .info-box {
+      background: var(--paper);
+      border: 2px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px 26px;
+      box-shadow: var(--shadow-hard);
+      margin: 14px 0;
+    }
+
+    .info-box h3 {
+      font-family: var(--font-display);
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+    }
+
+    .info-box h3:not(:first-child) { margin-top: 20px; }
+    .info-box p { margin: 8px 0; }
+    .info-box ul, .info-box ol { padding-left: 22px; margin: 8px 0; }
+    .info-box li { margin: 5px 0; }
+
+    .info-box code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      background: var(--bg-alt);
+      padding: 2px 7px;
+      border-radius: 5px;
+      border: 1px solid rgba(36,28,23,0.15);
+    }
+
+    /* ============= BLOQUES DE CÓDIGO ============= */
+    .code-wrap { position: relative; }
+
+    .code {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      line-height: 1.65;
+      padding: 24px;
+      padding-top: 32px;
+      border: 2px solid var(--line);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      box-shadow: var(--shadow-hard);
+      margin: 14px 0;
+      position: relative;
+    }
+
+    .code::before {
+      content: attr(data-file);
+      position: absolute;
+      top: 0;
+      left: 14px;
+      background: var(--js-yellow);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 0 0 6px 6px;
+      letter-spacing: 0.05em;
+    }
+
+    .code pre { margin: 0; white-space: pre; }
+
+    .k { color: #ff9d7a; font-weight: 700; }
+    .s { color: #f7c983; }
+    .c { color: #a89989; font-style: italic; }
+    .t { color: #8fd4b4; }
+    .a { color: #b5a6ff; }
+    .n { color: #ffd86b; }
+
+    .btn-copy {
+      position: absolute;
+      top: 6px;
+      right: 10px;
+      background: rgba(245,230,211,0.15);
+      color: var(--code-fg);
+      border: 1px solid rgba(245,230,211,0.3);
+      padding: 4px 10px;
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .btn-copy:hover { background: rgba(245,230,211,0.3); }
+    .btn-copy.ok { background: var(--green); color: white; }
+
+    /* ============= DEMO BOX (vista previa interactiva) ============= */
+    .demo-box {
+      background: var(--paper);
+      border: 2px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-hard);
+      margin: 14px 0;
+      position: relative;
+    }
+
+    .demo-box::before {
+      content: "🎯 Probalo acá:";
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+      margin-bottom: 12px;
+    }
+
+    .demo-box button {
+      font-family: var(--font-body);
+      font-weight: 700;
+      padding: 10px 18px;
+      background: var(--js-yellow);
+      color: var(--ink);
+      border: 2px solid var(--line);
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--line);
+      transition: transform .12s, box-shadow .12s;
+      margin: 4px;
+      font-size: 0.95rem;
+    }
+
+    .demo-box button:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--line);
+    }
+
+    .demo-box button:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--line);
+    }
+
+    .demo-box button.alt-1 { background: var(--coral); color: white; }
+    .demo-box button.alt-2 { background: var(--teal); color: white; }
+    .demo-box button.alt-3 { background: var(--pink); color: white; }
+    .demo-box button.alt-4 { background: var(--green); color: white; }
+
+    .demo-box input,
+    .demo-box select {
+      padding: 8px 12px;
+      border: 2px solid var(--line);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      margin: 4px;
+    }
+
+    .demo-box .resultado {
+      margin-top: 14px;
+      padding: 12px 16px;
+      background: var(--bg-alt);
+      border: 2px solid var(--line);
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      min-height: 20px;
+    }
+
+    .demo-box h2,
+    .demo-box h3 {
+      margin-top: 0;
+    }
+
+    /* La cajita que se mueve para el demo de animación */
+    .movible {
+      width: 60px;
+      height: 60px;
+      background: var(--coral);
+      border: 2px solid var(--line);
+      border-radius: 8px;
+      display: inline-block;
+      transition: transform 0.4s, background-color 0.4s, border-radius 0.4s;
+    }
+
+    /* Lista de tareas demo */
+    .demo-lista {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 0;
+    }
+
+    .demo-lista li {
+      padding: 8px 12px;
+      background: var(--bg-alt);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .demo-lista button {
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      background: var(--coral);
+      color: white;
+      box-shadow: 2px 2px 0 var(--line);
+    }
+
+    /* ============= TIPS ============= */
+    .tip {
+      margin: 14px 0;
+      padding: 14px 18px;
+      background: #e7eef7;
+      border: 2px solid var(--line);
+      border-left: 6px solid var(--js-dark);
+      border-radius: 8px;
+      font-size: 0.93rem;
+    }
+
+    .tip--warn { background: #fff1e0; border-left-color: var(--coral); }
+    .tip--ok   { background: #e3f1d9; border-left-color: var(--green); }
+
+    .tip strong { font-family: var(--font-display); }
+    .tip code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background: rgba(255,255,255,0.6);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    /* ============= TARJETAS DE EJERCICIOS ============= */
+    .exercise {
+      background: #fff6db;
+      border: 2px solid var(--line);
+      border-left: 8px solid var(--js-amber);
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin: 14px 0;
+    }
+
+    .exercise h4 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      margin: 0 0 8px;
+    }
+
+    .exercise p { margin: 6px 0; font-size: 0.94rem; }
+    .exercise ul { padding-left: 22px; margin: 6px 0; }
+
+    /* ============= TABLA DE EVENTOS ============= */
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .event-card {
+      background: var(--paper);
+      border: 2px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-hard);
+    }
+
+    .event-card code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      background: var(--js-yellow);
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      font-weight: 700;
+    }
+
+    .event-card p {
+      margin: 6px 0 0;
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+    }
+
+    /* ============= FOOTER ============= */
+    .site-footer {
+      padding: 40px 6vw;
+      border-top: 2px solid var(--line);
+      background: var(--ink);
+      color: var(--bg);
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
+
+    .site-footer p { margin: 6px 0; }
+
+    /* Checklist */
+    .checklist {
+      background: var(--js-yellow);
+      border: 2px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      box-shadow: var(--shadow-hard);
+      margin: 20px 0;
+    }
+
+    .checklist h3 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      margin: 0 0 14px;
+    }
+
+    .checklist ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .checklist li {
+      padding: 9px 14px;
+      background: rgba(255,255,255,0.6);
+      border: 2px solid var(--line);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.93rem;
+    }
+
+    .checklist li::before {
+      content: "☐";
+      font-size: 1.3rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="top-bar">
+    <div class="top-bar__inner">
+      <div class="brand">
+        <span class="brand__tag">Actividad</span>
+        JavaScript de a poco
+      </div>
+      <nav class="nav">
+        <a href="#parte1">1. Conexión</a>
+        <a href="#parte2">2. Mensajes</a>
+        <a href="#parte3">3. Variables</a>
+        <a href="#parte4">4. DOM</a>
+        <a href="#parte5">5. Eventos</a>
+        <a href="#parte6">6. Estilos</a>
+        <a href="#parte7">7. Mover</a>
+        <a href="#parte8">8. Timers</a>
+        <a href="#parte9">9. Listas</a>
+        <a href="#parte10">10. Form</a>
+        <a href="#entrega">Entrega</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =================================================================
+         HERO
+    ====================================================================== -->
+    <section class="hero">
+      <span class="hero__badge">⚡ JavaScript paso a paso</span>
+      <h1>JavaScript: la <em>magia</em> que hace que las páginas <em>cobren vida</em>.</h1>
+      <p class="hero__lead">
+        Esta guía es 100% práctica. En cada tema vas a encontrar una explicación corta,
+        un ejemplo que <strong>podés probar acá mismo</strong>, el código para copiar y un ejercicio para hacer.
+        Vas a aprender lo más usado del día a día: alerts, prompts, eventos, cambiar colores y textos,
+        mover cosas, animaciones, timers, listas dinámicas y validación de formularios.
+      </p>
+
+      <div class="toc">
+        <h3>📚 Lo que vas a aprender</h3>
+        <ol>
+          <li>Cómo conectar JavaScript a tu HTML <small>la base de todo</small></li>
+          <li>Mensajes: alert, prompt, confirm, console.log <small>hablar con el usuario</small></li>
+          <li>Variables y operaciones <small>guardar y calcular cosas</small></li>
+          <li>Manipular el DOM <small>buscar y cambiar elementos del HTML</small></li>
+          <li>Eventos del usuario <small>click, hover, teclado, etc.</small></li>
+          <li>Cambiar estilos desde JS <small>colores, tamaños, clases</small></li>
+          <li>Mover y animar elementos <small>crear movimiento real</small></li>
+          <li>Timers y delays <small>setTimeout, setInterval</small></li>
+          <li>Listas dinámicas <small>agregar y quitar elementos</small></li>
+          <li>Formularios y validaciones <small>verificar lo que escribe el usuario</small></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         PARTE 1: Conectar JS a HTML
+    ====================================================================== -->
+    <section id="parte1" class="stage">
+      <div class="stage__inner">
+        <div class="stage-header">
+          <div class="stage-number">1</div>
+          <div class="stage-meta">
+            <h2 class="stage-meta__title">Conectar JavaScript a tu HTML</h2>
+            <p class="stage-meta__sub">Lo primero de lo primero · 10 minutos</p>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <h3>🤔 ¿Cómo "habla" el HTML con JavaScript?</h3>
+          <p>Hay <strong>dos maneras</strong> de meter JS en tu HTML:</p>
+
+          <p><strong>1. Inline (dentro del HTML):</strong> usás una etiqueta <code>&lt;script&gt;</code> con el código adentro.</p>
+          <p><strong>2. Externo (recomendado):</strong> creás un archivo <code>script.js</code> y lo conectás con <code>&lt;script src="..."&gt;</code>.</p>
+        </div>
+
+        <div class="code" data-file="index.html">
+<pre><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html&gt;</span>
+<span class="k">&lt;body&gt;</span>
+
+  <span class="k">&lt;h1&gt;</span>Mi página<span class="k">&lt;/h1&gt;</span>
+
+  <span class="c">&lt;!-- Forma 1: inline (rápido para probar) --&gt;</span>
+  <span class="k">&lt;script&gt;</span>
+    <span class="t">alert</span>(<span class="s">"¡Hola! Soy un mensaje en JS"</span>);
+  <span class="k">&lt;/script&gt;</span>
+
+  <span class="c">&lt;!-- Forma 2: externo (lo que se usa en proyectos reales) --&gt;</span>
+  <span class="k">&lt;script</span> <span class="a">src</span>=<span class="s">"script.js"</span><span class="k">&gt;&lt;/script&gt;</span>
+
+<span class="k">&lt;/body&gt;</span>
+<span class="k">&lt;/html&gt;</span></pre>
+        </div>
+
+        <div class="tip tip--warn">
+          <strong>⚠️ Ojo con la ubicación:</strong> el <code>&lt;script&gt;</code> tiene que ir <strong>al FINAL del <code>&lt;body&gt;</code></strong>,
+          justo antes del <code>&lt;/body&gt;</code>. Si lo ponés en el <code>&lt;head&gt;</code>, JavaScript intenta tocar elementos
+          que todavía no existen y va a tirar errores.
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         PARTE 2: Mensajes (alert, prompt, confirm, console.log)
+    ====================================================================== -->
+    <section id="parte2" class="stage stage--tinted">
+      <div class="stage__inner">
+        <div class="stage-header">
+          <div class="stage-number">2</div>
+          <div class="stage-meta">
+            <h2 class="stage-meta__title">Mensajes: hablar con el usuario</h2>
+            <p class="stage-meta__sub">Las 4 formas más comunes · 20 minutos</p>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <h3>🗣️ Las 4 herramientas básicas para mostrar/pedir info</h3>
+          <ul>
+            <li><code>alert("texto")</code> → muestra una ventanita con un mensaje y un OK.</li>
+            <li><code>prompt("pregunta")</code> → muestra una ventana con un campo para que el usuario escriba algo.</li>
+            <li><code>confirm("pregunta")</code> → ventana con OK / Cancelar. Devuelve <code>true</code> o <code>false</code>.</li>
+            <li><code>console.log("texto")</code> → escribe en la consola del navegador (no la ve el usuario).</li>
+          </ul>
+        </div>
+
+        <h3 style="font-family: var(--font-display); font-size: 1.2rem;">📌 Ejemplo combinando los 4:</h3>
+
+        <div class="code" data-file="script.js">
+<pre><span class="c">// 1. Mostramos un mensaje simple</span>
+<span class="t">alert</span>(<span class="s">"¡Bienvenido a mi sitio!"</span>);
+
+<span class="c">// 2. Le preguntamos su nombre</span>
+<span class="k">let</span> nombre = <span class="t">prompt</span>(<span class="s">"¿Cómo te llamás?"</span>);
+
+<span class="c">// 3. Le preguntamos si quiere continuar</span>
+<span class="k">let</span> continuar = <span class="t">confirm</span>(<span class="s">"¿Querés ver una sorpresa?"</span>);
+
+<span class="c">// 4. Mostramos info en la consola (para nosotros, no para el usuario)</span>
+<span class="t">console</span>.<span class="t">log</span>(<span class="s">"El usuario se llama:"</span>, nombre);
+<span class="t">console</span>.<span class="t">log</span>(<span class="s">"¿Quiere continuar?:"</span>, continuar);
+
+<span class="c">// 5. Saludamos personalizadamente</span>
+<span class="k">if</span> (continuar) {
+  <span class="t">alert</span>(<span class="s">"¡Genial, "</span> + nombre + <span class="s">"! Acá va la sorpresa 🎁"</span>);
+} <span class="k">else</span> {
+  <span class="t">alert</span>(<span class="s">"Bueno, "</span> + nombre + <span class="s">", será para la próxima 👋"</span>);
+}</pre>
+        </div>
+
+        <div class="demo-box">
+          <button onclick="demoMensajes()">Probar el ejemplo completo</button>
+          <button class="alt-2" onclick="alert('¡Mensaje simple!')">Solo un alert</button>
+          <button class="alt-3" onclick="demoPrompt()">Solo un prompt</button>
+          <button class="alt-4" onclick="demoConfirm()">Solo un confirm</button>
+          <p class="resultado" id="res-mensajes">El resultado del prompt/confirm aparece acá.</p>
+        </div>
+
+        <div class="tip">
+          <strong>💡 Diferencia clave:</strong>
+          <code>alert</code> y <code>console.log</code> solo muestran información.
+          <code>prompt</code> y <code>confirm</code> <strong>te devuelven un valor</strong> que podés guardar en una variable.
+        </div>
+
+        <div class="exercise">
+          <h4>📝 Ejercicio 2.1</h4>
+          <p>Crear un mini cuestionario con tres preguntas usando <code>prompt</code>:</p>
+          <ul>
+            <li>Cuál es tu nombre.</li>
+            <li>Cuál es tu edad.</li>
+            <li>Cuál es tu color favorito.</li>
+          </ul>
+          <p>Después mostrar un <code>alert</code> diciendo: <em>"Hola [nombre], tenés [edad] años y te gusta el [color]."</em></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         PARTE 3: Variables
+    ====================================================================== -->
+    <section id="parte3" class="stage">
+      <div class="stage__inner">
+        <div class="stage-header">
+          <div class="stage-number">3</div>
+          <div class="stage-meta">
+            <h2 class="stage-meta__title">Variables y operaciones</h2>
+            <p class="stage-meta__sub">Guardar y calcular cosas · 30 minutos</p>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <h3>📦 Las variables son cajas</h3>
+          <p>Una <strong>variable</strong> es una caja con nombre donde guardás información para usarla después.</p>
+          <ul>
+            <li><code>let</code> → para variables que <strong>pueden cambiar</strong>.</li>
+            <li><code>const</code> → para valores que <strong>NO van a cambiar</strong> nunca.</li>
+            <li><code>var</code> → es la forma vieja, mejor evitarla.</li>
+          </ul>
+        </div>
+
+        <div class="code" data-file="script.js">
+<pre><span class="c">// Variables que pueden cambiar (let)</span>
+<span class="k">let</span> nombre = <span class="s">"Ana"</span>;
+<span class="k">let</span> edad = <span class="n">25</span>;
+
+<span class="c">// Variables que NO cambian (const)</span>
+<span class="k">const</span> PI = <span class="n">3.1416</span>;
+<span class="k">const</span> CIUDAD = <span class="s">"Buenos Aires"</span>;
+
+<span class="c">// Operaciones matemáticas básicas</span>
+<span class="k">let</span> a = <span class="n">10</span>;
+<span class="k">let</span> b = <span class="n">3</span>;
+
+<span class="t">console</span>.<span class="t">log</span>(a + b);   <span class="c">// 13  → suma</span>
+<span class="t">console</span>.<span class="t">log</span>(a - b);   <span class="c">// 7   → resta</span>
+<span class="t">console</span>.<span class="t">log</span>(a * b);   <span class="c">// 30  → multiplicación</span>
+<span class="t">console</span>.<span class="t">log</span>(a / b);   <span class="c">// 3.33 → división</span>
+<span class="t">console</span>.<span class="t">log</span>(a % b);   <span class="c">// 1   → resto (módulo)</span>
+
+<span class="c">// Concatenar (pegar) textos</span>
+<span class="k">let</span> saludo = <span class="s">"Hola "</span> + nombre + <span class="s">", tenés "</span> + edad + <span class="s">" años"</span>;
+<span class="t">console</span>.<span class="t">log</span>(saludo);
+<span class="c">// → "Hola Ana, tenés 25 años"</span>
+
+<span class="c">// Forma moderna con template strings (usar backticks: ` `)</span>
+<span class="k">let</span> saludo2 = <span class="s">`Hola ${nombre}, tenés ${edad} años`</span>;</pre>
+        </div>
+
+        <div class="info-box">
+          <h3>🔢 Tipos de datos básicos</h3>
+          <ul>
+            <li><code>"texto"</code> → <strong>string</strong> (texto, va entre comillas).</li>
+            <li><code>42</code> → <strong>number</strong> (número).</li>
+            <li><code>true</code> / <code>false</code> → <strong>boolean</strong> (verdadero o falso).</li>
+            <li><code>["a", "b", "c"]</code> → <strong>array</strong> (lista de cosas).</li>
+            <li><code>{nombre: "Ana", edad: 25}</code> → <strong>object</strong> (objeto con propiedades).</li>
+          </ul>
+        </div>
+
+        <div class="exercise">
+          <h4>📝 Ejercicio 3.1 · Calculadora simple</h4>
+          <p>Crear un programa que pida dos números con <code>prompt</code>, calcule la suma y la muestre con <code>alert</code>.</p>
+          <p>💡 Pista: <code>prompt</code> siempre devuelve texto. Para convertirlo a número usá <code>Number(valor)</code> o <code>parseInt(valor)</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         PARTE 4: DOM (buscar y cambiar elementos)
+    ====================================================================== -->
+    <section id="parte4" class="stage stage--tinted">
+      <div class="stage__inner">
+        <div class="stage-header">
+          <div class="stage-number">4</div>
+          <div class="stage-meta">
+            <h2 class="stage-meta__title">Manipular el DOM: el corazón de JS</h2>
+            <p class="stage-meta__sub">Buscar y cambiar elementos del HTML · 1 hora</p>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <h3>🌳 ¿Qué es el DOM?</h3>
+          <p>
+            DOM = <strong>Document Object Model</strong>. Es la representación que tiene el navegador
+            de tu HTML. Imaginate un árbol: el <code>html</code> es el tronco, y abajo cuelgan
+            <code>head</code>, <code>body</code>, y dentro de ellos todos los elementos.
+          </p>
+          <p>JavaScript puede <strong>buscar</strong> cualquier elemento de ese árbol y <strong>cambiarlo</strong>.</p>
+        </div>
+
+        <h3 style="font-family: var(--font-display); font-size: 1.2rem;">🔍 Las 3 formas de buscar elementos:</h3>
+
+        <div class="code" data-file="script.js">
+<pre><span class="c">// 1. Por su id (devuelve UN solo elemento)</span>
+<span class="k">const</span> titulo = <span class="t">document</span>.<span class="t">getElementById</span>(<span class="s">"miTitulo"</span>);
+
+<span class="c">// 2. Por selector CSS (devuelve el PRIMERO que encuentre)</span>
+<span class="k">const</span> primerParrafo = <span class="t">document</span>.<span class="t">querySelector</span>(<span class="s">"p"</span>);
+<span class="k">const</span> botonAzul = <span class="t">document</span>.<span class="t">querySelector</span>(<span class="s">".azul"</span>);   <span class="c">// por clase</span>
+
+<span class="c">// 3. Para obtener TODOS los que coinciden</span>
+<span class="k">const</span> todosLosLi = <span class="t">document</span>.<span class="t">querySelectorAll</span>(<span class="s">"li"</span>);</pre>
+        </div>
+
+        <h3 style="font-family: var(--font-display); font-size: 1.2rem;">✏️ Las cosas que más vas a cambiar:</h3>
+
+        <div class="code" data-file="script.js">
+<pre><span class="k">const</span> titulo = <span class="t">document</span>.<span class="t">getElementById</span>(<span class="s">"miTitulo"</span>);
+
+<span class="c">// Cambiar el texto de adentro</span>
+titulo.<span class="t">textContent</span> = <span class="s">"Nuevo título"</span>;
+
+<span class="c">// Cambiar el HTML de adentro (puede tener etiquetas)</span>
+titulo.<span class="t">innerHTML</span> = <span class="s">"&lt;em&gt;Nuevo&lt;/em&gt; título"</span>;
+
+<span class="c">// Cambiar atributos</span>
+<span class="k">const</span> img = <span class="t">document</span>.<span class="t">getElementById</span>(<span class="s">"miImagen"</span>);
+img.<span class="t">src</span> = <span class="s">"otra-foto.jpg"</span>;
+img.<span class="t">alt</span> = <span class="s">"Nueva descripción"</span>;
+
+<span class="k">const</span> link = <span class="t">document</span>.<span class="t">getElementById</span>(<span class="s">"miLink"</span>);
+link.<span class="t">href</span> = <span class="s">"https://google.com"</span>;</pre>
+        </div>
+
+        <div class="demo-box">
+          <h2 id="demo-titulo">Soy un título</h2>
+          <p id="demo-parrafo">Y este es un párrafo común y silvestre.</p>
+          <button onclick="cambiarTitulo()">Cambiar el título</button>
+          <button class="alt-2" onclick="cambiarParrafo()">Cambiar el párrafo</button>
+          <button class="alt-3" onclick="resetearDOM()">Resetear todo</button>
+        </div>
+
+        <div class="tip tip--ok">
+          <strong>💡 Diferencia importante:</strong>
+          <code>textContent</code> trata todo como texto plano (más seguro).
+          <code>innerHTML</code> interpreta etiquetas HTML adentro (más potente, pero cuidado con datos del usuario).
+        </div>
+
+        <div class="exercise">
+          <h4>📝 Ejercicio 4.1</h4>
+          <p>En tu HTML poné un <code>&lt;h1 id="saludo"&gt;Hola&lt;/h1&gt;</code> y un botón. Cuando aprieten el botón, que el texto del h1 cambie a "¡Hola, [nombre]!" donde el nombre lo pide con un <code>prompt</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         PARTE 5: Eventos
+    ====================================================================== -->
+    <section id="parte5" class="stage">
+      <div class="stage__inner">
+        <div class="stage-header">
+          <div class="stage-number">5</div>
+          <div class="stage-meta">
+            <h2 class="stage-meta__title">Eventos: reaccionar a lo que hace el usuario</h2>
+            <p class="stage-meta__sub">Click, hover, teclado, etc. · 1 hora</p>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <h3>👆 ¿Qué es un evento?</h3>
+          <p>
+            Un <strong>evento</strong> es algo que pasa en la página: el usuario hace click, mueve el mouse,
+            tipea en el teclado, redimensiona la ventana, etc. JavaScript puede "escuchar" esos eventos
+            y reaccionar.
+          </p>
+          <p>Hay <strong>dos formas</strong> de hacerlo:</p>
+        </div>
+
+        <div class="code" data-file="index.html (forma rápida)">
+<pre><span class="c">&lt;!-- Forma 1: en el atributo onclick directamente --&gt;</span>
+<span class="k">&lt;button</span> <span class="a">onclick</span>=<span class="s">"saludar()"</span><span class="k">&gt;</span>Apretame<span class="k">&lt;/button&gt;</span></pre>
+        </div>
+
+        <div class="code" data-file="script.js (forma profesional)">
+<pre><span class="c">// Forma 2: agregar un "listener" desde JS (recomendada)</span>
+<span class="k">const</span> boton = <span class="t">document</span>.<span class="t">getElementById</span>(<span class="s">"miBoton"</span>);
+
+boton.<span class="t">addEventListener</span>(<span class="s">"click"</span>, <span class="k">function</span>() {
+  <span class="t">alert</span>(<span class="s">"¡Me apretaron!"</span>);
+});</pre>
+        </div>
+
+        <h3 style="font-family: var(--font-display); font-size: 1.2rem;">📋 Eventos más usados:</h3>
+
+        <div class="events-grid">
+          <div class="event-card">
+            <code>click</code>
+            <p>Cuando hacen click con el mouse.</p>
+          </div>
+          <div class="event-card">
+            <code>dblclick</code>
+            <p>Doble click rápido.</p>
+          </div>
+          <div class="event-card">
+            <code>mouseover</code>
+            <p>Cuando el mouse pasa por encima.</p>
+          </div>
+          <div class="event-card">
+            <code>mouseout</code>
+            <p>Cuando el mouse se va.</p>
+          </div>
+          <div class="event-card">
+            <code>keydown</code>
+            <p>Cuando aprietan una tecla.</p>
+          </div>
+          <div class="event-card">
+            <code>keyup</code>
+            <p>Cuando sueltan la tecla.</p>
+          </div>
+          <div class="event-card">
+            <code>submit</code>
+            <p>Cuando se envía un formulario.</p>
+          </div>
+          <div class="event-card">
+            <code>change</code>
+            <p>Cuando cambia un input/select.</p>
+          </div>
+          <div class="event-card">
+            <code>input</code>
+            <p>Cada vez que escriben en un input.</p>
+          </div>
+          <div class="event-card">
+            <code>load</code>
+            <p>Cuando termina de cargar la página.</p>
+          </div>
+          <div class="event-card">
+            <code>scroll</code>
+            <p>Al hacer scroll en la página.</p>
+          </div>
+          <div class="event-card">
+            <code>resize</code>
+            <p>Al cambiar el tamaño de la ventana.</p>
+          </div>
+        </div>
+
+        <div class="demo-box">
+          <button onclick="document.getElementById('caja-eventos').style.background='#e85a2c'"
+                  onmouseover="document.getElementById('caja-eventos').style.background='#3f7a4e'"
+                  onmouseout="document.getElementById('caja-eventos').style.background='#2d7a8e'">
+            Probá hacer click y pasar el mouse
+          </button>
+          <div id="caja-eventos" style="width:100%; height:60px; background:#2d7a8e; border:2px solid #241c17; border-radius:8px; margin-top:12px;"></div>
+        </div>
+
+        <h3 style="font-family: var(--font-display); font-size: 1.2rem;">⌨️ Detectar teclas:</h3>
+
+        <div class="code" data-file="script.js">
+<pre><span class="c">// Escuchar cuando el usuario aprieta cualquier tecla</span>
+<span class="t">document</span>.<span class="t">addEventListener</span>(<span class="s">"keydown"</span>, <span class="k">function</span>(evento) {
+  <span class="t">console</span>.<span class="t">log</span>(<span class="s">"Apretaron la tecla:"</span>, evento.<span class="t">key</span>);
+
+  <span class="k">if</span> (evento.<span class="t">key</span> === <span class="s">"Enter"</span>) {
+    <span class="t">alert</span>(<span class="s">"¡Apretaste Enter!"</span>);
+  }
+
+  <span class="k">if</span> (evento.<span class="t">key</span> === <span class="s">"Escape"</span>) {
+    <span class="t">alert</span>(<span class="s">"¡Apretaste Escape!"</span>);
+  }
+});</pre>
+        </div>
+
+        <div class="exercise">
+          <h4>📝 Ejercicio 5.1</h4>
+          <p>Crear un botón "Saludar" que use <code>addEventListener</code> y muestre un alert. <strong>No usar</strong> <code>onclick</code> en el HTML.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         PARTE 6: Cambiar estilos
+    ====================================================================== -->
+    <section id="parte6" class="stage stage--tinted">
+      <div class="stage__inner">
+        <div class="stage-header">
+          <div class="stage-number">6</div>
+          <div class="stage-meta">
+            <h2 class="stage-meta__title">Cambiar estilos desde JavaScript</h2>
+            <p class="stage-meta__sub">Colores, tamaños, clases · 45 minutos</p>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <h3>🎨 Dos maneras de cambiar el estilo</h3>
+          <p><strong>1. Directamente con <code>.style</code>:</strong> rápido, pero solo para cambios puntuales.</p>
+          <p><strong>2. Con clases CSS y <code>.classList</code>:</strong> más limpio, ideal para cambios complejos.</p>
+        </div>
+
+        <div class="code" data-file="script.js">
+<pre><span class="k">const</span> caja = <span class="t">document</span>.<span class="t">getElementById</span>(<span class="s">"miCaja"</span>);
+
+<span class="c">// === Forma 1: cambiar estilos uno por uno ===</span>
+caja.<span class="t">style</span>.<span class="t">backgroundColor</span> = <span class="s">"red"</span>;
+caja.<span class="t">style</span>.<span class="t">color</span> = <span class="s">"white"</span>;
+caja.<span class="t">style</span>.<span class="t">fontSize</span> = <span class="s">"24px"</span>;
+caja.<span class="t">style</span>.<span class="t">padding</span> = <span class="s">"20px"</span>;
+caja.<span class="t">style</span>.<span class="t">borderRadius</span> = <span class="s">"50%"</span>;
+
+<span class="c">// ⚠️ En CSS se escribe background-color, pero en JS es backgroundColor</span>
+<span class="c">// (sin guión, segunda palabra con mayúscula → "camelCase")</span>
+
+
+<span class="c">// === Forma 2: agregar/quitar clases CSS ===</span>
+caja.<span class="t">classList</span>.<span class="t">add</span>(<span class="s">"resaltado"</span>);      <span class="c">// agrega la clase</span>
+caja.<span class="t">classList</span>.<span class="t">remove</span>(<span class="s">"resaltado"</span>);   <span class="c">// la quita</span>
+caja.<span class="t">classList</span>.<span class="t">toggle</span>(<span class="s">"resaltado"</span>);   <span class="c">// alterna (la pone si no está, la saca si está)</span>
+caja.<span class="t">classList</span>.<span class="t">contains</span>(<span class="s">"resaltado"</span>); <span class="c">// devuelve true/false</span></pre>
+        </div>
+
+        <div class="demo-box">
+          <div id="caja-estilo" style="padding:20px; background:#fffaf0; border:2px solid #241c17; border-radius:8px; margin-bottom:12px; text-align:center; transition:all 0.3s;">
+            ✨ Soy una caja a la que le pueden cambiar el estilo
+          </div>
+          <button onclick="cambiarFondo()">🎨 Color al azar</button>
+          <button class="alt-2" onclick="agrandar()">🔍 Agrandar</button>
+          <button class="alt-3" onclick="hacerCircular()">⭕ Hacer circular</button>
+          <button class="alt-4" onclick="resetEstilo()">↺ Reset</button>
+        </div>
+
+        <h3 style="font-family: var(--font-display); font-size: 1.2rem;">🎲 Generar un color al azar:</h3>
+
+        <div class="code" data-file="script.js">
+<pre><span class="k">function</span> <span class="t">colorAlAzar</span>() {
+  <span class="k">const</span> colores = [<span class="s">"red"</span>, <span class="s">"blue"</span>, <span class="s">"green"</span>, <span class="s">"purple"</span>, <span class="s">"orange"</span>, <span class="s">"pink"</span>];
+  <span class="k">const</span> indice = <span class="t">Math</span>.<span class="t">floor</span>(<span class="t">Math</span>.<span class="t">random</span>() * colores.<span class="t">length</span>);
+  <span class="k">return</span> colores[indice];
+}
+
+<span class="c">// O un color RGB random:</span>
+<span class="k">function</span> <span class="t">colorRGBAzar</span>() {
+  <span class="k">const</span> r = <span class="t">Math</span>.<span class="t">floor</span>(<span class="t">Math</span>.<span class="t">random</span>() * <span class="n">256</span>);
+  <span class="k">const</span> g = <span class="t">Math</span>.<span class="t">floor</span>(<span class="t">Math</span>.<span class="t">random</span>() * <span class="n">256</span>);
+  <span class="k">const</span> b = <span class="t">Math</span>.<span class="t">floor</span>(<span class="t">Math</span>.<span class="t">random</span>() * <span class="n">256</span>);
+  <span class="k">return</span> <span class="s">`rgb(${r}, ${g}, ${b})`</span>;
+}</pre>
+        </div>
+
+        <div class="exercise">
+          <h4>📝 Ejercicio 6.1 · Modo oscuro</h4>
+          <p>Crear un botón "🌙 Modo oscuro" que cambie el fondo del <code>body</code> a negro y el texto a blanco. Apretarlo de nuevo vuelve al modo claro. (Pista: usar <code>classList.toggle</code>.)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         PARTE 7: Mover y animar
+    ====================================================================== -->
+    <section id="parte7" class="stage">
+      <div class="stage__inner">
+        <div class="stage-header">
+          <div class="stage-number">7</div>
+          <div class="stage-meta">
+            <h2 class="stage-meta__title">Mover y animar elementos</h2>
+            <p class="stage-meta__sub">Crear movimiento real · 45 minutos</p>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <h3>🏃 Para que algo "se mueva" hay 3 ingredientes</h3>
+          <ol>
+            <li>Una propiedad de CSS que cambie (por ej: <code>transform</code>, <code>left</code>, <code>top</code>).</li>
+            <li>Una <code>transition</code> en el CSS para que el cambio sea suave.</li>
+            <li>JavaScript que cambie el valor cuando pase algo (un click, por ejemplo).</li>
+          </ol>
+        </div>
+
+        <div class="code" data-file="estilos.css">
+<pre>.cajita {
+  <span class="t">width</span>: <span class="n">60px</span>;
+  <span class="t">height</span>: <span class="n">60px</span>;
+  <span class="t">background</span>: tomato;
+  <span class="t">border-radius</span>: <span class="n">8px</span>;
+
+  <span class="c">/* Esta línea es la clave de la animación suave */</span>
+  <span class="t">transition</span>: <span class="t">transform</span> <span class="n">0.5s</span> ease;
+}</pre>
+        </div>
+
+        <div class="code" data-file="script.js">
+<pre><span class="k">const</span> caja = <span class="t">document</span>.<span class="t">querySelector</span>(<span class="s">".cajita"</span>);
+<span class="k">let</span> posicion = <span class="n">0</span>;
+
+<span class="c">// Mover hacia la derecha</span>
+<span class="k">function</span> <span class="t">moverDerecha</span>() {
+  posicion += <span class="n">50</span>;
+  caja.<span class="t">style</span>.<span class="t">transform</span> = <span class="s">`translateX(${posicion}px)`</span>;
+}
+
+<span class="c">// Rotar</span>
+<span class="k">function</span> <span class="t">rotar</span>() {
+  caja.<span class="t">style</span>.<span class="t">transform</span> += <span class="s">" rotate(45deg)"</span>;
+}
+
+<span class="c">// Agrandar</span>
+<span class="k">function</span> <span class="t">agrandar</span>() {
+  caja.<span class="t">style</span>.<span class="t">transform</span> += <span class="s">" scale(1.5)"</span>;
+}</pre>
+        </div>
+
+        <div class="demo-box">
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:14px;">
+            <div id="caja-mover" class="movible"></div>
+            <span style="font-family:var(--font-mono); font-size:0.85rem; color:var(--ink-soft);">← apretá los botones</span>
+          </div>
+          <button onclick="moverIzq()">← Izq</button>
+          <button onclick="moverDer()">Der →</button>
+          <button class="alt-2" onclick="rotarCaja()">↻ Rotar</button>
+          <button class="alt-3" onclick="agrandarCaja()">⬆ Agrandar</button>
+          <button class="alt-4" onclick="resetCaja()">↺ Reset</button>
+        </div>
+
+        <div class="tip">
+          <strong>💡 Las transformaciones más útiles:</strong>
+          <ul style="margin: 6px 0 0;">
+            <li><code>translateX(50px)</code> → mueve a la derecha</li>
+            <li><code>translateY(-20px)</code> → mueve hacia arriba</li>
+            <li><code>rotate(45deg)</code> → rota 45 grados</li>
+            <li><code>scale(1.5)</code> → agranda 1.5 veces</li>
+            <li><code>scale(0.5)</code> → achica a la mitad</li>
+          </ul>
+        </div>
+
+        <div class="exercise">
+          <h4>📝 Ejercicio 7.1 · Cuadrado bailarín</h4>
+          <p>Crear un cuadrado con dos botones: uno que lo mueva, lo rote y lo agrande todo a la vez (en un solo click), y otro que lo resetee.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         PARTE 8: Timers (setTimeout, setInterval)
+    ====================================================================== -->
+    <section id="parte8" class="stage stage--tinted">
+      <div class="stage__inner">
+        <div class="stage-header">
+          <div class="stage-number">8</div>
+          <div class="stage-meta">
+            <h2 class="stage-meta__title">Timers: hacer cosas con retraso o repetidamente</h2>
+            <p class="stage-meta__sub">setTimeout y setInterval · 30 minutos</p>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <h3>⏰ Las dos funciones del tiempo</h3>
+          <ul>
+            <li>
+              <code>setTimeout(funcion, ms)</code> → ejecuta la función UNA vez después de los milisegundos indicados.
+            </li>
+            <li>
+              <code>setInterval(funcion, ms)</code> → ejecuta la función REPETIDAMENTE cada X milisegundos.
+            </li>
+          </ul>
+          <p>
+            ⚠️ <strong>Recordá:</strong> 1000 milisegundos = 1 segundo.
+          </p>
+        </div>
+
+        <div class="code" data-file="script.js">
+<pre><span class="c">// ===== setTimeout: hace algo después de un rato =====</span>
+
+<span class="t">setTimeout</span>(<span class="k">function</span>() {
+  <span class="t">alert</span>(<span class="s">"¡Pasaron 3 segundos!"</span>);
+}, <span class="n">3000</span>);   <span class="c">// 3000 ms = 3 segundos</span>
+
+
+<span class="c">// ===== setInterval: hace algo CADA X tiempo =====</span>
+
+<span class="k">let</span> contador = <span class="n">0</span>;
+
+<span class="k">const</span> id = <span class="t">setInterval</span>(<span class="k">function</span>() {
+  contador++;
+  <span class="t">console</span>.<span class="t">log</span>(<span class="s">"Llevo "</span> + contador + <span class="s">" segundos"</span>);
+
+  <span class="c">// Si querés que pare en algún momento:</span>
+  <span class="k">if</span> (contador === <span class="n">5</span>) {
+    <span class="t">clearInterval</span>(id);   <span class="c">// detiene el intervalo</span>
+    <span class="t">console</span>.<span class="t">log</span>(<span class="s">"Listo, paré"</span>);
+  }
+}, <span class="n">1000</span>);   <span class="c">// cada 1 segundo</span></pre>
+        </div>
+
+        <div class="demo-box">
+          <button onclick="alertaConDelay()">⏰ Alerta en 2 segundos</button>
+          <button class="alt-2" onclick="iniciarReloj()">▶ Iniciar reloj</button>
+          <button class="alt-3" onclick="pararReloj()">⏸ Parar reloj</button>
+          <p class="resultado" id="reloj">Reloj: 0:00</p>
+        </div>
+
+        <h3 style="font-family: var(--font-display); font-size: 1.2rem;">⏱️ Reloj digital simple:</h3>
+
+        <div class="code" data-file="script.js">
+<pre><span class="k">const</span> elementoReloj = <span class="t">document</span>.<span class="t">getElementById</span>(<span class="s">"reloj"</span>);
+
+<span class="t">setInterval</span>(<span class="k">function</span>() {
+  <span class="k">const</span> ahora = <span class="k">new</span> <span class="t">Date</span>();
+  <span class="k">const</span> hora = ahora.<span class="t">getHours</span>().<span class="t">toString</span>().<span class="t">padStart</span>(<span class="n">2</span>, <span class="s">"0"</span>);
+  <span class="k">const</span> min  = ahora.<span class="t">getMinutes</span>().<span class="t">toString</span>().<span class="t">padStart</span>(<span class="n">2</span>, <span class="s">"0"</span>);
+  <span class="k">const</span> seg  = ahora.<span class="t">getSeconds</span>().<span class="t">toString</span>().<span class="t">padStart</span>(<span class="n">2</span>, <span class="s">"0"</span>);
+  elementoReloj.<span class="t">textContent</span> = <span class="s">`${hora}:${min}:${seg}`</span>;
+}, <span class="n">1000</span>);</pre>
+        </div>
+
+        <div class="exercise">
+          <h4>📝 Ejercicio 8.1 · Cuenta regresiva</h4>
+          <p>Crear una cuenta regresiva desde 10 hasta 0. Cada segundo se actualiza un número en pantalla. Cuando llega a 0, mostrar un alert "¡Despegamos! 🚀".</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         PARTE 9: Listas dinámicas
+    ====================================================================== -->
+    <section id="parte9" class="stage">
+      <div class="stage__inner">
+        <div class="stage-header">
+          <div class="stage-number">9</div>
+          <div class="stage-meta">
+            <h2 class="stage-meta__title">Listas dinámicas: agregar y quitar cosas</h2>
+            <p class="stage-meta__sub">El "to-do list" clásico · 45 minutos</p>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <h3>➕ Crear elementos nuevos desde JavaScript</h3>
+          <p>Para meter cosas nuevas en la página usás 3 pasos:</p>
+          <ol>
+            <li><code>document.createElement("li")</code> → creás el elemento.</li>
+            <li><code>nuevo.textContent = "..."</code> → le ponés contenido.</li>
+            <li><code>contenedor.appendChild(nuevo)</code> → lo metés dentro de algo.</li>
+          </ol>
+        </div>
+
+        <div class="code" data-file="index.html">
+<pre><span class="k">&lt;input</span> <span class="a">type</span>=<span class="s">"text"</span> <span class="a">id</span>=<span class="s">"input-tarea"</span> <span class="a">placeholder</span>=<span class="s">"Nueva tarea..."</span><span class="k">&gt;</span>
+<span class="k">&lt;button</span> <span class="a">id</span>=<span class="s">"btn-agregar"</span><span class="k">&gt;</span>Agregar<span class="k">&lt;/button&gt;</span>
+
+<span class="k">&lt;ul</span> <span class="a">id</span>=<span class="s">"lista-tareas"</span><span class="k">&gt;&lt;/ul&gt;</span></pre>
+        </div>
+
+        <div class="code" data-file="script.js">
+<pre><span class="k">const</span> input  = <span class="t">document</span>.<span class="t">getElementById</span>(<span class="s">"input-tarea"</span>);
+<span class="k">const</span> boton  = <span class="t">document</span>.<span class="t">getElementById</span>(<span class="s">"btn-agregar"</span>);
+<span class="k">const</span> lista  = <span class="t">document</span>.<span class="t">getElementById</span>(<span class="s">"lista-tareas"</span>);
+
+boton.<span class="t">addEventListener</span>(<span class="s">"click"</span>, <span class="k">function</span>() {
+  <span class="k">const</span> texto = input.<span class="t">value</span>.<span class="t">trim</span>();
+
+  <span class="c">// Si está vacío, no hacemos nada</span>
+  <span class="k">if</span> (texto === <span class="s">""</span>) {
+    <span class="t">alert</span>(<span class="s">"Escribí algo antes de agregar"</span>);
+    <span class="k">return</span>;
+  }
+
+  <span class="c">// 1. Crear el nuevo &lt;li&gt;</span>
+  <span class="k">const</span> nuevoItem = <span class="t">document</span>.<span class="t">createElement</span>(<span class="s">"li"</span>);
+  nuevoItem.<span class="t">textContent</span> = texto;
+
+  <span class="c">// 2. Crear un botón de borrar para ese ítem</span>
+  <span class="k">const</span> botonBorrar = <span class="t">document</span>.<span class="t">createElement</span>(<span class="s">"button"</span>);
+  botonBorrar.<span class="t">textContent</span> = <span class="s">"X"</span>;
+  botonBorrar.<span class="t">addEventListener</span>(<span class="s">"click"</span>, <span class="k">function</span>() {
+    nuevoItem.<span class="t">remove</span>();   <span class="c">// se borra a sí mismo</span>
+  });
+
+  <span class="c">// 3. Meter el botón dentro del &lt;li&gt;</span>
+  nuevoItem.<span class="t">appendChild</span>(botonBorrar);
+
+  <span class="c">// 4. Meter el &lt;li&gt; dentro de la lista &lt;ul&gt;</span>
+  lista.<span class="t">appendChild</span>(nuevoItem);
+
+  <span class="c">// 5. Limpiar el input</span>
+  input.<span class="t">value</span> = <span class="s">""</span>;
+  input.<span class="t">focus</span>();
+});</pre>
+        </div>
+
+        <div class="demo-box">
+          <input type="text" id="demo-tarea" placeholder="Escribí una tarea...">
+          <button onclick="agregarTareaDemo()">➕ Agregar</button>
+          <ul id="demo-lista-tareas" class="demo-lista"></ul>
+        </div>
+
+        <div class="exercise">
+          <h4>📝 Ejercicio 9.1 · Mejorar la lista</h4>
+          <p>Tomá el ejemplo de arriba y agregá:</p>
+          <ul>
+            <li>Que al hacer click en un ítem, se le ponga una raya encima (tachado).</li>
+            <li>Un botón "Borrar todo" que vacíe la lista entera.</li>
+            <li>Que al apretar Enter en el input, también agregue la tarea (sin tener que tocar el botón).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         PARTE 10: Formularios y validación
+    ====================================================================== -->
+    <section id="parte10" class="stage stage--tinted">
+      <div class="stage__inner">
+        <div class="stage-header">
+          <div class="stage-number">10</div>
+          <div class="stage-meta">
+            <h2 class="stage-meta__title">Formularios y validación</h2>
+            <p class="stage-meta__sub">Verificar lo que escribe el usuario · 45 minutos</p>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <h3>📝 Trabajar con formularios</h3>
+          <ul>
+            <li>Para leer lo que escribieron: <code>elemento.value</code></li>
+            <li>Para detectar el envío: evento <code>"submit"</code> en el formulario.</li>
+            <li>Siempre usar <code>evento.preventDefault()</code> para que la página no se recargue.</li>
+          </ul>
+        </div>
+
+        <div class="code" data-file="index.html">
+<pre><span class="k">&lt;form</span> <span class="a">id</span>=<span class="s">"formulario"</span><span class="k">&gt;</span>
+  <span class="k">&lt;input</span> <span class="a">type</span>=<span class="s">"text"</span> <span class="a">id</span>=<span class="s">"nombre"</span> <span class="a">placeholder</span>=<span class="s">"Tu nombre"</span><span class="k">&gt;</span>
+  <span class="k">&lt;input</span> <span class="a">type</span>=<span class="s">"email"</span> <span class="a">id</span>=<span class="s">"email"</span> <span class="a">placeholder</span>=<span class="s">"Tu email"</span><span class="k">&gt;</span>
+  <span class="k">&lt;input</span> <span class="a">type</span>=<span class="s">"number"</span> <span class="a">id</span>=<span class="s">"edad"</span> <span class="a">placeholder</span>=<span class="s">"Tu edad"</span><span class="k">&gt;</span>
+  <span class="k">&lt;button</span> <span class="a">type</span>=<span class="s">"submit"</span><span class="k">&gt;</span>Enviar<span class="k">&lt;/button&gt;</span>
+<span class="k">&lt;/form&gt;</span>
+<span class="k">&lt;p</span> <span class="a">id</span>=<span class="s">"resultado"</span><span class="k">&gt;&lt;/p&gt;</span></pre>
+        </div>
+
+        <div class="code" data-file="script.js">
+<pre><span class="k">const</span> formulario = <span class="t">document</span>.<span class="t">getElementById</span>(<span class="s">"formulario"</span>);
+<span class="k">const</span> resultado = <span class="t">document</span>.<span class="t">getElementById</span>(<span class="s">"resultado"</span>);
+
+formulario.<span class="t">addEventListener</span>(<span class="s">"submit"</span>, <span class="k">function</span>(evento) {
+
+  <span class="c">// Evitamos que la página se recargue</span>
+  evento.<span class="t">preventDefault</span>();
+
+  <span class="c">// Leemos los valores</span>
+  <span class="k">const</span> nombre = <span class="t">document</span>.<span class="t">getElementById</span>(<span class="s">"nombre"</span>).<span class="t">value</span>.<span class="t">trim</span>();
+  <span class="k">const</span> email  = <span class="t">document</span>.<span class="t">getElementById</span>(<span class="s">"email"</span>).<span class="t">value</span>.<span class="t">trim</span>();
+  <span class="k">const</span> edad   = <span class="t">document</span>.<span class="t">getElementById</span>(<span class="s">"edad"</span>).<span class="t">value</span>;
+
+  <span class="c">// === VALIDACIONES ===</span>
+
+  <span class="c">// 1. Nombre no puede estar vacío</span>
+  <span class="k">if</span> (nombre === <span class="s">""</span>) {
+    resultado.<span class="t">textContent</span> = <span class="s">"⚠️ Tenés que poner un nombre"</span>;
+    resultado.<span class="t">style</span>.<span class="t">color</span> = <span class="s">"red"</span>;
+    <span class="k">return</span>;
+  }
+
+  <span class="c">// 2. El email tiene que tener un @ y un punto</span>
+  <span class="k">if</span> (!email.<span class="t">includes</span>(<span class="s">"@"</span>) || !email.<span class="t">includes</span>(<span class="s">"."</span>)) {
+    resultado.<span class="t">textContent</span> = <span class="s">"⚠️ El email no parece válido"</span>;
+    resultado.<span class="t">style</span>.<span class="t">color</span> = <span class="s">"red"</span>;
+    <span class="k">return</span>;
+  }
+
+  <span class="c">// 3. La edad tiene que ser un número entre 1 y 120</span>
+  <span class="k">if</span> (edad &lt; <span class="n">1</span> || edad &gt; <span class="n">120</span>) {
+    resultado.<span class="t">textContent</span> = <span class="s">"⚠️ Edad inválida"</span>;
+    resultado.<span class="t">style</span>.<span class="t">color</span> = <span class="s">"red"</span>;
+    <span class="k">return</span>;
+  }
+
+  <span class="c">// Si todo pasó, mostramos éxito</span>
+  resultado.<span class="t">textContent</span> = <span class="s">`✅ Bienvenido ${nombre}, te escribimos a ${email}`</span>;
+  resultado.<span class="t">style</span>.<span class="t">color</span> = <span class="s">"green"</span>;
+
+  <span class="c">// Limpiamos el formulario</span>
+  formulario.<span class="t">reset</span>();
+});</pre>
+        </div>
+
+        <div class="demo-box">
+          <form id="demo-form" style="display:flex; flex-direction:column; gap:8px; max-width:400px;">
+            <input type="text" id="demo-nombre" placeholder="Tu nombre">
+            <input type="email" id="demo-email" placeholder="Tu email">
+            <input type="number" id="demo-edad" placeholder="Tu edad">
+            <button type="submit" class="alt-4">Enviar formulario</button>
+          </form>
+          <p class="resultado" id="demo-resultado">El resultado de la validación aparece acá.</p>
+        </div>
+
+        <div class="tip">
+          <strong>💡 Métodos útiles para validar texto:</strong>
+          <ul style="margin: 6px 0 0;">
+            <li><code>.trim()</code> → saca espacios al principio y al final.</li>
+            <li><code>.length</code> → cuántos caracteres tiene.</li>
+            <li><code>.includes("@")</code> → ¿contiene este texto?</li>
+            <li><code>.toLowerCase()</code> → todo a minúscula.</li>
+          </ul>
+        </div>
+
+        <div class="exercise">
+          <h4>📝 Ejercicio 10.1 · Login simple</h4>
+          <p>Crear un mini "login" con dos inputs (usuario y contraseña) y un botón. Si usuario es <code>admin</code> y contraseña es <code>1234</code>, mostrar "✅ Acceso permitido". Si no, "❌ Datos incorrectos".</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         ENTREGA / Proyecto final
+    ====================================================================== -->
+    <section id="entrega" class="stage">
+      <div class="stage__inner">
+        <div class="stage-header">
+          <div class="stage-number">🎯</div>
+          <div class="stage-meta">
+            <h2 class="stage-meta__title">Proyecto final integrador</h2>
+            <p class="stage-meta__sub">Juntá todo lo aprendido en una sola página</p>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <h3>🚀 La consigna</h3>
+          <p>
+            Crear UNA sola página HTML con un archivo <code>script.js</code> aparte que combine
+            <strong>al menos 5</strong> de los temas vistos. Algunas ideas:
+          </p>
+
+          <h3>💡 Ideas de proyectos</h3>
+          <ul>
+            <li>
+              <strong>Calculadora de propinas:</strong> input para el monto de la cuenta + botón para calcular el 10%, 15% y 20%.
+            </li>
+            <li>
+              <strong>Generador de contraseñas:</strong> botón que genera una contraseña random de 12 caracteres.
+            </li>
+            <li>
+              <strong>Quiz de preguntas:</strong> 5 preguntas con prompt, contar respuestas correctas, mostrar puntaje al final.
+            </li>
+            <li>
+              <strong>Lista de tareas completa:</strong> agregar, marcar como hechas, borrar individuales, contador de pendientes.
+            </li>
+            <li>
+              <strong>Conversor de unidades:</strong> de pesos a dólares, de Celsius a Fahrenheit, etc.
+            </li>
+            <li>
+              <strong>Mini juego "adivina el número":</strong> JS piensa un número del 1 al 100, el usuario adivina con prompt, le decís "más alto" o "más bajo".
+            </li>
+          </ul>
+        </div>
+
+        <div class="checklist">
+          <h3>✅ Checklist final</h3>
+          <ul>
+            <li>Tu proyecto usa al menos 5 de los 10 temas vistos.</li>
+            <li>Tenés un archivo <code>script.js</code> separado del HTML.</li>
+            <li>Usás <code>addEventListener</code> en al menos un evento.</li>
+            <li>Cambiás el contenido o estilo de algún elemento del DOM.</li>
+            <li>Validás algo de lo que escribe el usuario.</li>
+            <li>Tu código tiene comentarios explicando qué hace cada parte.</li>
+            <li>Probaste que funciona sin errores en la consola.</li>
+            <li>Los nombres de archivo van en minúscula y sin espacios.</li>
+          </ul>
+        </div>
+
+        <div class="info-box">
+          <h3>📦 Cómo entregar</h3>
+          <p>Solo comprimí la carpeta del proyecto en un archivo <code>.zip</code> y mandásela a tu profesora <strong>Rosana</strong>. ¡Listo! 🎉</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>JavaScript de a poco · una guía para perder el miedo al código</p>
+    <p>El secreto es: probá, rompé, arreglá, repetí. ⚡</p>
+  </footer>
+
+  <!-- =================================================================
+       SCRIPT DE LOS DEMOS INTERACTIVOS
+  ====================================================================== -->
+  <script>
+
+    // ============= PARTE 2: Mensajes =============
+    function demoMensajes() {
+      alert("¡Bienvenido a mi sitio!");
+      const nombre = prompt("¿Cómo te llamás?");
+      const continuar = confirm("¿Querés ver una sorpresa?");
+      const res = document.getElementById("res-mensajes");
+      console.log("Nombre:", nombre, "Continuar:", continuar);
+      if (continuar) {
+        res.textContent = `¡Genial, ${nombre || "amigo"}! Sorpresa: 🎁🎉`;
+      } else {
+        res.textContent = `Bueno, ${nombre || "amigo"}, será para la próxima 👋`;
+      }
+    }
+
+    function demoPrompt() {
+      const r = prompt("Escribí algo:");
+      document.getElementById("res-mensajes").textContent = "Escribiste: " + (r || "(nada)");
+    }
+
+    function demoConfirm() {
+      const r = confirm("¿Estás seguro/a?");
+      document.getElementById("res-mensajes").textContent = "Resultado: " + r;
+    }
+
+    // ============= PARTE 4: DOM =============
+    const tituloOriginal = "Soy un título";
+    const parrafoOriginal = "Y este es un párrafo común y silvestre.";
+
+    function cambiarTitulo() {
+      document.getElementById("demo-titulo").textContent = "🎉 ¡Título cambiado por JS!";
+    }
+
+    function cambiarParrafo() {
+      document.getElementById("demo-parrafo").innerHTML = "Ahora con <strong>negrita</strong> y <em>cursiva</em>.";
+    }
+
+    function resetearDOM() {
+      document.getElementById("demo-titulo").textContent = tituloOriginal;
+      document.getElementById("demo-parrafo").textContent = parrafoOriginal;
+    }
+
+    // ============= PARTE 6: Estilos =============
+    const cajaEstilo = document.getElementById("caja-estilo");
+    const fondoOriginal = "#fffaf0";
+    const colores = ["#fbe1da", "#dcebdf", "#d9e6ee", "#fbf1d4", "#f5d4e0"];
+    let escalaCaja = 1;
+
+    function cambiarFondo() {
+      const c = colores[Math.floor(Math.random() * colores.length)];
+      cajaEstilo.style.backgroundColor = c;
+    }
+
+    function agrandar() {
+      escalaCaja += 0.1;
+      if (escalaCaja > 1.5) escalaCaja = 1;
+      cajaEstilo.style.transform = `scale(${escalaCaja})`;
+    }
+
+    function hacerCircular() {
+      cajaEstilo.classList.toggle("circular");
+      if (cajaEstilo.classList.contains("circular")) {
+        cajaEstilo.style.borderRadius = "50%";
+        cajaEstilo.style.width = "120px";
+        cajaEstilo.style.height = "120px";
+        cajaEstilo.style.margin = "0 auto 12px";
+        cajaEstilo.style.display = "flex";
+        cajaEstilo.style.alignItems = "center";
+        cajaEstilo.style.justifyContent = "center";
+      } else {
+        cajaEstilo.style.borderRadius = "8px";
+        cajaEstilo.style.width = "";
+        cajaEstilo.style.height = "";
+        cajaEstilo.style.margin = "0 0 12px";
+        cajaEstilo.style.display = "block";
+      }
+    }
+
+    function resetEstilo() {
+      cajaEstilo.style.backgroundColor = fondoOriginal;
+      cajaEstilo.style.transform = "scale(1)";
+      cajaEstilo.style.borderRadius = "8px";
+      cajaEstilo.style.width = "";
+      cajaEstilo.style.height = "";
+      cajaEstilo.style.margin = "0 0 12px";
+      cajaEstilo.style.display = "block";
+      escalaCaja = 1;
+      cajaEstilo.classList.remove("circular");
+    }
+
+    // ============= PARTE 7: Mover =============
+    const cajaMover = document.getElementById("caja-mover");
+    let posX = 0, rotacion = 0, escala = 1;
+
+    function actualizarCaja() {
+      cajaMover.style.transform = `translateX(${posX}px) rotate(${rotacion}deg) scale(${escala})`;
+    }
+
+    function moverDer() { posX += 30; actualizarCaja(); }
+    function moverIzq() { posX -= 30; actualizarCaja(); }
+    function rotarCaja() { rotacion += 45; actualizarCaja(); }
+    function agrandarCaja() {
+      escala += 0.2;
+      if (escala > 2) escala = 1;
+      actualizarCaja();
+    }
+    function resetCaja() { posX = 0; rotacion = 0; escala = 1; actualizarCaja(); }
+
+    // ============= PARTE 8: Timers =============
+    function alertaConDelay() {
+      setTimeout(() => alert("¡Llegué después de 2 segundos!"), 2000);
+    }
+
+    let intervalReloj = null;
+    let segundosReloj = 0;
+
+    function iniciarReloj() {
+      if (intervalReloj) return;
+      intervalReloj = setInterval(() => {
+        segundosReloj++;
+        const min = Math.floor(segundosReloj / 60);
+        const seg = segundosReloj % 60;
+        document.getElementById("reloj").textContent =
+          `Reloj: ${min}:${seg.toString().padStart(2, "0")}`;
+      }, 1000);
+    }
+
+    function pararReloj() {
+      clearInterval(intervalReloj);
+      intervalReloj = null;
+    }
+
+    // ============= PARTE 9: Lista dinámica =============
+    function agregarTareaDemo() {
+      const input = document.getElementById("demo-tarea");
+      const lista = document.getElementById("demo-lista-tareas");
+      const texto = input.value.trim();
+      if (texto === "") {
+        alert("Escribí una tarea");
+        return;
+      }
+      const li = document.createElement("li");
+      li.innerHTML = `<span>${texto}</span>`;
+      const btnX = document.createElement("button");
+      btnX.textContent = "X";
+      btnX.onclick = () => li.remove();
+      li.appendChild(btnX);
+      lista.appendChild(li);
+      input.value = "";
+      input.focus();
+    }
+
+    // Permitir agregar con Enter
+    document.getElementById("demo-tarea").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") agregarTareaDemo();
+    });
+
+    // ============= PARTE 10: Formulario =============
+    document.getElementById("demo-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nombre = document.getElementById("demo-nombre").value.trim();
+      const email = document.getElementById("demo-email").value.trim();
+      const edad = document.getElementById("demo-edad").value;
+      const res = document.getElementById("demo-resultado");
+
+      if (nombre === "") {
+        res.textContent = "⚠️ Falta el nombre";
+        res.style.color = "#c66a2e";
+        return;
+      }
+      if (!email.includes("@") || !email.includes(".")) {
+        res.textContent = "⚠️ Email inválido";
+        res.style.color = "#c66a2e";
+        return;
+      }
+      if (edad < 1 || edad > 120 || edad === "") {
+        res.textContent = "⚠️ Edad inválida";
+        res.style.color = "#c66a2e";
+        return;
+      }
+
+      res.textContent = `✅ Bienvenido ${nombre}, te escribimos a ${email}`;
+      res.style.color = "#3f7a4e";
+      e.target.reset();
+    });
+
+    // ============= Botones COPIAR =============
+    document.querySelectorAll(".btn-copy").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = document.getElementById(btn.dataset.target);
+        if (!target) return;
+        navigator.clipboard.writeText(target.textContent).then(() => {
+          const orig = btn.textContent;
+          btn.textContent = "✓ Copiado";
+          btn.classList.add("ok");
+          setTimeout(() => {
+            btn.textContent = orig;
+            btn.classList.remove("ok");
+          }, 1500);
+        });
+      });
+    });
+
+    // Scroll suave en la nav
+    document.querySelectorAll(".nav a").forEach(link => {
+      link.addEventListener("click", e => {
+        const t = document.querySelector(link.getAttribute("href"));
+        if (t) {
+          e.preventDefault();
+          t.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+
+  </script>
+
+</body>
+</html>
